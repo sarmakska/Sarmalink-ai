@@ -214,7 +214,15 @@ GROQ_API_KEY="gsk_your_key_here"
 
 ### 4. Set up the database
 
-Run the SQL in `supabase/migrations/001_sarmalink_ai.sql` in your Supabase SQL editor.
+Run the SQL files in `supabase/migrations/` in your Supabase SQL editor, in order:
+
+| File | What it creates | Needed for |
+|---|---|---|
+| `001_sarmalink_ai.sql` | Core tables + row-level security | Everything, run this first |
+| `002_manus_tasks.sql` | Manus webhook task persistence | Only if you use the Manus plugin |
+| `20260601_ai_quota.sql` | Per-user usage table + daily quota view | The quota tracker and cost dashboard |
+
+For the minimum setup, `001` alone gets you a working chat; the other two enable the features named above.
 
 ### 5. Run
 
